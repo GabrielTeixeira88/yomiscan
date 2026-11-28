@@ -271,3 +271,8 @@ package", though the ZIP was valid (`unzip -t`, Python `zipfile`). The same file
 Python `zipfile` (manifest.json first, folder entries, DOS "made by", no UTF-8 flag, a 2026 date)
 were accepted. Which difference mattered is unknown, so `package.mjs` now writes that layout on
 every point, still byte-for-byte reproducible; `validate_distribution.py` accepts folder entries.
+
+**Store item (2026-11-28).** The owner submitted version 1.0.0 (with the new icon); the item ID is
+`aikmjgiiogpebmpbipfanpjjfpmgnidl`. `build_installer.py` pre-fills the engine installer's
+"Connect to Chrome" page with it by default, so CI's installer artifact is the release installer.
+The README links the store listing, which opens once the review is finished.
