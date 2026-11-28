@@ -1,6 +1,7 @@
 // The Chrome Web Store package: a clean release build of dist/, the store checks
 // (tools/store-checks.mjs: no remote code, manifest, icons, licenses, size), then a reproducible
-// ZIP (sorted entries, fixed dates) and a JSON report. Exit status 1 if any check fails.
+// ZIP (fixed order and dates, in the layout the store accepts) and a JSON report. Exit status 1 if
+// any check fails.
 //   node package.mjs [--out <folder>]     (default ../.cache/store-package)
 import {execFileSync} from "node:child_process";
 import {mkdir, readFile, rm, writeFile} from "node:fs/promises";
@@ -20,27 +21,42 @@ if (problems.length) {
   process.exit(1);
 }
 
-/** A ZIP with deflated entries in name order and the DOS date 1980-01-01, so equal inputs give equal bytes. */
+/** 2026-01-01 00:00 as a DOS date: one fixed date, so equal inputs give equal bytes. */
+const DOS_DATE = ((2026 - 1980) << 9) | (1 << 5) | 1;
+
+/**
+ * A ZIP in the layout the Chrome Web Store accepted on 2026-11-28 (it rejected an earlier layout
+ * with "No manifest found in package"): manifest.json first, then an entry for every folder, then
+ * the files in name order; DOS "made by" with Python zipfile's attributes; the UTF-8 flag only for
+ * non-ASCII names; files deflated, folders stored.
+ */
 function zip(entries) {
+  const manifest = entries.find(e => e.name === "manifest.json");
+  if (!manifest) throw new Error("The package has no manifest.json at its root");
+  const folders = [...new Set(entries.flatMap(({name}) =>
+    name.split("/").slice(0, -1).map((_, k, parts) => parts.slice(0, k + 1).join("/") + "/")))].sort();
+  const ordered = [manifest, ...folders.map(name => ({name, data: null})), ...entries.filter(e => e !== manifest)];
   const local = [], central = [];
   let offset = 0;
-  for (const {name, data} of entries) {
-    const nameBytes = Buffer.from(name, "utf8"), packed = deflateRawSync(data, {level: 9}), crc = crc32(data);
+  for (const {name, data} of ordered) {
+    const nameBytes = Buffer.from(name, "utf8"), flags = /[^\x20-\x7e]/.test(name) ? 0x0800 : 0;
+    const method = data ? 8 : 0, packed = data ? deflateRawSync(data, {level: 9}) : Buffer.alloc(0);
+    const crc = data ? crc32(data) : 0, size = data ? data.length : 0;
     const header = Buffer.alloc(30);
-    header.writeUInt32LE(0x04034b50, 0); header.writeUInt16LE(20, 4); header.writeUInt16LE(0x0800, 6);  // UTF-8 names
-    header.writeUInt16LE(8, 8); header.writeUInt16LE(0, 10); header.writeUInt16LE(0x21, 12);           // deflate, 1980-01-01
-    header.writeUInt32LE(crc, 14); header.writeUInt32LE(packed.length, 18); header.writeUInt32LE(data.length, 22);
+    header.writeUInt32LE(0x04034b50, 0); header.writeUInt16LE(20, 4); header.writeUInt16LE(flags, 6);
+    header.writeUInt16LE(method, 8); header.writeUInt16LE(0, 10); header.writeUInt16LE(DOS_DATE, 12);
+    header.writeUInt32LE(crc, 14); header.writeUInt32LE(packed.length, 18); header.writeUInt32LE(size, 22);
     header.writeUInt16LE(nameBytes.length, 26);
     const record = Buffer.alloc(46);
-    record.writeUInt32LE(0x02014b50, 0); record.writeUInt16LE(0x0314, 4); record.writeUInt16LE(20, 6);
-    record.writeUInt16LE(0x0800, 8); record.writeUInt16LE(8, 10); record.writeUInt16LE(0, 12); record.writeUInt16LE(0x21, 14);
-    record.writeUInt32LE(crc, 16); record.writeUInt32LE(packed.length, 20); record.writeUInt32LE(data.length, 24);
-    record.writeUInt16LE(nameBytes.length, 28); record.writeUInt32LE((0o100644 << 16) >>> 0, 38); record.writeUInt32LE(offset, 42);
+    record.writeUInt32LE(0x02014b50, 0); record.writeUInt16LE(20, 4); record.writeUInt16LE(20, 6);  // made by DOS, 2.0
+    record.writeUInt16LE(flags, 8); record.writeUInt16LE(method, 10); record.writeUInt16LE(0, 12); record.writeUInt16LE(DOS_DATE, 14);
+    record.writeUInt32LE(crc, 16); record.writeUInt32LE(packed.length, 20); record.writeUInt32LE(size, 24);
+    record.writeUInt16LE(nameBytes.length, 28); record.writeUInt32LE((0o600 << 16) >>> 0, 38); record.writeUInt32LE(offset, 42);
     local.push(header, nameBytes, packed); central.push(record, nameBytes);
     offset += header.length + nameBytes.length + packed.length;
   }
   const directory = Buffer.concat(central), end = Buffer.alloc(22);
-  end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(entries.length, 8); end.writeUInt16LE(entries.length, 10);
+  end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(ordered.length, 8); end.writeUInt16LE(ordered.length, 10);
   end.writeUInt32LE(directory.length, 12); end.writeUInt32LE(offset, 16);
   return Buffer.concat([...local, directory, end]);
 }

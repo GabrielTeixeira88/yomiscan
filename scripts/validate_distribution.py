@@ -97,9 +97,13 @@ def main(argv: list[str] | None = None) -> int:
     unpacked = environment/"unpacked-extension"
     with ZipFile(extension) as archive:
         for name in archive.namelist():
-            parts = name.split("/")
+            folder = name.endswith("/")
+            parts = name.removesuffix("/").split("/")
             if name.startswith("/") or "\\" in name or any(part in ("", ".", "..") for part in parts):
                 raise ValueError("Unexpected archive path: " + name)
+            if folder:
+                (unpacked/name).mkdir(parents=True, exist_ok=True)
+                continue
             (unpacked/name).parent.mkdir(parents=True, exist_ok=True)
             (unpacked/name).write_bytes(archive.read(name))
     print(json.dumps({"wheel_and_sdist": "installed", "entry_points": "passed", "checksums": "passed",
