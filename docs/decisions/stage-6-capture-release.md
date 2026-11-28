@@ -258,8 +258,7 @@ real Anki was not run (the owner chose not to use AnkiConnect, and no Anki impor
   Chrome fixture passed twice after it, like the other end-to-end scripts, closes the welcome tab
   first. Extension 137/137; `uv run pytest` 445 passed, 1 skipped.
 
-**Waits for the owner (increment 5).** The version to submit (proposed 1.0.0; the manifest still
-says 0.1.0), the developer account and publisher name, and the submission with
+**Waits for the owner (increment 5).** The version to submit (the owner went ahead with the proposed 1.0.0 on 2026-11-28; the extension manifest says 1.0.0, the engine stays 0.1.0), the developer account and publisher name, and the submission with
 `docs/store/listing.md`. `AGENTS.md` still says to document current behavior in `README.md`; the
 README now documents it for users and `docs/development.md` for developers, which the owner may
 want to state there.

@@ -89,6 +89,8 @@ There are no analytics and no accounts. Certify all three statements:
 
 **Privacy policy URL:** https://github.com/GabrielTeixeira88/yomiscan/blob/main/PRIVACY.md
 
+**Version:** 1.0.0 (the extension manifest; the YomiScan Engine has its own version).
+
 ## Distribution tab
 
 Proposed (owner decision): visibility **Unlisted** for a first trial, then Public; all regions.
