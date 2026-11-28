@@ -213,7 +213,10 @@ real Anki was not run (the owner chose not to use AnkiConnect, and no Anki impor
   panel links both ("Getting started · About & licenses").
 - **Icon.** Drawn by `tools/icons.mjs` from shapes (a speech bubble with three vertical text lines
   and a furigana mark): 16, 32 and 48 px full-bleed for the toolbar, 128 px with the store's 16 px
-  margin.
+  margin. Replaced on 2026-11-28, before the first store submission, by the owner's pick from a
+  set of options: a green tile (#15803d) with white scanner brackets in the corners and a white
+  gothic 読 ("read"), the glyph outline from Noto Sans JP Black (SIL OFL-1.1) kept as path data in
+  `tools/icons.mjs`. The promo tile became light, so the green icon stands out.
 - **Documents.** `PRIVACY.md` (what is processed where, the only network connections, exports,
   deletion), `docs/store/listing.md` (listing text, single purpose, permission justifications,
   remote-code and data-use answers, reviewer notes), a user-first `README.md`, and the former

@@ -44,10 +44,11 @@ const SYNTHETIC_PAGE = `<!doctype html><meta charset="utf-8"><style>
 const READER = `<!doctype html><meta charset="utf-8"><title>Synthetic chapter</title>
 <style>body{margin:0;background:#2b2f2d}main{width:min(620px,90vw);margin:24px auto}img{display:block;width:100%;height:auto}</style>
 <main><img src="/page/1.png" alt="Synthetic page"></main>`;
+// A light tile, so the green icon (shown at its own 128 px, 96 px of artwork) stands out.
 const PROMO = (icon) => `<!doctype html><meta charset="utf-8"><style>
-  body{margin:0;width:440px;height:280px;display:flex;align-items:center;gap:22px;padding:0 30px;box-sizing:border-box;
-    background:linear-gradient(135deg,#235d3c,#1a4630);color:#fffdf8;font-family:system-ui,"Segoe UI",sans-serif}
-  img{width:112px;height:112px}h1{margin:0;font-size:40px;letter-spacing:.01em}p{margin:8px 0 0;font-size:17px;line-height:1.4;color:#d8e8dc}
+  body{margin:0;width:440px;height:280px;display:flex;align-items:center;gap:14px;padding:0 26px 0 14px;box-sizing:border-box;
+    background:linear-gradient(135deg,#ffffff,#e3f1e8);color:#10261a;font-family:system-ui,"Segoe UI",sans-serif}
+  img{width:128px;height:128px;flex:none}h1{margin:0;font-size:40px;letter-spacing:.01em;color:#15803d}p{margin:8px 0 0;font-size:17px;line-height:1.4;color:#2f4a3a}
 </style><img src="data:image/png;base64,${icon}"><div><h1>YomiScan</h1><p>Read manga in Japanese.<br>Study every bubble, on your computer.</p></div>`;
 
 let pagePng = null;
