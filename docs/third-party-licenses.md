@@ -11,6 +11,11 @@ guid-typescript ISC). The build writes every one of their license texts to
 ship none are in `extension/licenses/`), and the extension's About & licenses page shows it.
 The models and JMdict are downloaded on first use and are described below.
 
+The extension icon's 読 is the outline of that character in **Noto Sans JP Black** (© 2014-2021
+Adobe, **SIL OFL-1.1**, [noto-cjk](https://github.com/notofonts/noto-cjk)), stored as path data in
+`extension/tools/icons.mjs`, which draws the icon PNGs. No font file is bundled; the rendered icons
+are artwork made with the font, and the OFL does not apply to them.
+
 ## Optional Stage 2 vision experiments
 
 ONNX Runtime is **MIT**; the optional `vision` extra currently locks its CPU Python
