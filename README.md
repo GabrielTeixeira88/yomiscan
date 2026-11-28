@@ -22,14 +22,17 @@ expressions 雨が降る and かもしれない with their meanings](docs/store/
 
 ## Install
 
-1. **The extension.** From the Chrome Web Store (link to come with the first public release). Until then: download
+1. **The extension.** [YomiScan in the Chrome Web Store](https://chromewebstore.google.com/detail/aikmjgiiogpebmpbipfanpjjfpmgnidl)
+   (the link works once the store's review of the first version is finished). Or download
    `yomiscan-extension-<version>.zip` from the [releases page](https://github.com/GabrielTeixeira88/yomiscan/releases),
    unzip it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the folder.
    Chrome 120 or later.
 2. **Pin it:** the puzzle-piece icon in Chrome's toolbar, then the pin next to YomiScan.
 3. **Optional, Windows: the YomiScan Engine.** A separate program that runs the models faster than Chrome can.
    Download `YomiScan-Engine-Setup-<version>.exe` from the releases page and run it (no administrator rights
-   needed). Chrome starts it when YomiScan needs it, and it stops itself after 15 idle minutes.
+   needed). Chrome starts it when YomiScan needs it, and it stops itself after 15 idle minutes. The installer's
+   **Connect to Chrome** page is filled in with the Web Store extension's ID; if you loaded the ZIP unpacked, paste
+   your copy's ID instead (YomiScan panel → Advanced → Browser engine shows it).
 
 ## First use
 

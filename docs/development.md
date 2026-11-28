@@ -187,8 +187,9 @@ its models. `scripts/validate_engine_build.py` starts the frozen engine and chec
 `uv run python scripts/build_installer.py` (needs NSIS 3) builds
 `YomiScan-Engine-Setup-<version>.exe`. It is a per-user installer with no administrator rights,
 installs into `%LOCALAPPDATA%\Programs\YomiScan Engine`, and asks for the extension's ID (shown
-under Advanced → Browser engine). Every CI run builds it on a clean Windows runner and uploads
-it. The installer is unsigned, so Windows SmartScreen may warn. For development, register a
+under Advanced → Browser engine), pre-filled with the Chrome Web Store ID
+`aikmjgiiogpebmpbipfanpjjfpmgnidl` (`--extension-id <id>` for another, `--extension-id ""` for
+none). Every CI run builds it on a clean Windows runner and uploads it. The installer is unsigned, so Windows SmartScreen may warn. For development, register a
 build folder directly:
 
     yomiscan-engine.exe --register --extension-path extension\dist
