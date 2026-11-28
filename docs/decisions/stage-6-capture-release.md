@@ -265,3 +265,9 @@ real Anki was not run (the owner chose not to use AnkiConnect, and no Anki impor
 `docs/store/listing.md`. `AGENTS.md` still says to document current behavior in `README.md`; the
 README now documents it for users and `docs/development.md` for developers, which the owner may
 want to state there.
+
+**Store upload (2026-11-28).** The dashboard rejected the first upload with "No manifest found in
+package", though the ZIP was valid (`unzip -t`, Python `zipfile`). The same files re-packed by
+Python `zipfile` (manifest.json first, folder entries, DOS "made by", no UTF-8 flag, a 2026 date)
+were accepted. Which difference mattered is unknown, so `package.mjs` now writes that layout on
+every point, still byte-for-byte reproducible; `validate_distribution.py` accepts folder entries.
