@@ -5,8 +5,9 @@
 Freezes the engine (scripts/build_engine.py) unless --skip-engine, then compiles
 packaging/engine/installer.nsi with NSIS 3 (`makensis` from MAKENSIS, PATH or a standard install
 folder) into .cache/engine-build/YomiScan-Engine-Setup-<version>.exe and prints its size and
-SHA-256. --extension-id pre-fills the installer's "Connect to Chrome" page (the Chrome Web Store
-ID once the extension is published). The installer is unsigned (owner decision).
+SHA-256. --extension-id pre-fills the installer's "Connect to Chrome" page; it defaults to the
+Chrome Web Store extension's ID, and --extension-id "" leaves the page empty (for an unpacked
+development build). The installer is unsigned (owner decision).
 """
 
 import argparse
@@ -22,6 +23,8 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / ".cache" / "engine-build"
 SCRIPT = ROOT / "packaging" / "engine" / "installer.nsi"
+# The extension's ID in the Chrome Web Store (fixed for the item; an unpacked build gets another).
+STORE_EXTENSION_ID = "aikmjgiiogpebmpbipfanpjjfpmgnidl"
 
 
 def makensis() -> Path:
@@ -50,7 +53,8 @@ def license_text(bundle: Path) -> Path:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--skip-engine", action="store_true", help="Reuse .cache/engine-build/dist/yomiscan-engine")
-    parser.add_argument("--extension-id", default="", help="Pre-fill the installer's extension ID")
+    parser.add_argument("--extension-id", default=STORE_EXTENSION_ID,
+                        help="Pre-fill the installer's extension ID (default: the Chrome Web Store ID; \"\" for none)")
     arguments = parser.parse_args(argv)
     if arguments.extension_id and (len(arguments.extension_id) != 32 or not set(arguments.extension_id) <= set("abcdefghijklmnop")):
         parser.error("--extension-id must be 32 letters from a to p")

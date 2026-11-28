@@ -250,7 +250,8 @@ Increment 5 adds the first start and the installer:
   window appears.
 - **Installer:** `packaging/engine/installer.nsi` and `scripts/build_installer.py` build a
   per-user NSIS installer. `scripts/validate_installer.py` checks it on CI's clean Windows
-  runner. See the
+  runner. Its "Connect to Chrome" page is pre-filled with the Chrome Web Store extension ID
+  (`aikmjgiiogpebmpbipfanpjjfpmgnidl`, Stage 6). See the
 [Stage 5b record](decisions/stage-5b-local-engine.md).
 
 ## Stage 6 capture and release (in progress)
